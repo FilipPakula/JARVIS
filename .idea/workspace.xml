@@ -4,11 +4,21 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="61c9cb3d-4f46-49b3-a125-0c6dc4c4b2ed" name="Changes" comment="init" />
+    <list default="true" id="61c9cb3d-4f46-49b3-a125-0c6dc4c4b2ed" name="Changes" comment="works!">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -28,60 +38,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000038424681" />
-      <entry key="S5" value="1.0006130099523847" />
-      <entry key="S10" value="1.034609822338349" />
-      <entry key="S30" value="1.518939735656554" />
-      <entry key="S60" value="2.072189140462335" />
-      <entry key="M2" value="2.818249313239326" />
-      <entry key="M5" value="6.251713187596799" />
-      <entry key="M10" value="14.705952273476809" />
-      <entry key="M15" value="23.505288285609335" />
-      <entry key="M30" value="42.66076006001956" />
-      <entry key="H1" value="60.34469809340258" />
-      <entry key="H2" value="72.60644121259251" />
-      <entry key="H4" value="79.86238188970445" />
-      <entry key="D1" value="86.57777946248666" />
-      <entry key="W1" value="87.79514494921868" />
+      <entry key="MS500" value="1.0000000160183102" />
+      <entry key="S2" value="1.0249811888470746" />
+      <entry key="S5" value="1.4409269541890815" />
+      <entry key="S10" value="2.1507829560934804" />
+      <entry key="S30" value="3.544271799659078" />
+      <entry key="S60" value="5.279749542227887" />
+      <entry key="M2" value="8.131561240355488" />
+      <entry key="M5" value="15.090992786179022" />
+      <entry key="M10" value="27.624422769579322" />
+      <entry key="M15" value="40.70061180700704" />
+      <entry key="M30" value="74.72037876921836" />
+      <entry key="H1" value="117.64970585099438" />
+      <entry key="H2" value="156.2262034604505" />
+      <entry key="H4" value="183.04177741784545" />
+      <entry key="D1" value="210.7557487958825" />
+      <entry key="W1" value="216.09231676368" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
+      <entry key="MS100" value="7.360332503047897E-31" />
+      <entry key="MS500" value="9.405448002751913E-7" />
+      <entry key="S2" value="0.031141883213370868" />
+      <entry key="S5" value="0.24965366652550075" />
+      <entry key="S10" value="0.4996540400529628" />
+      <entry key="S30" value="0.8016164718851547" />
+      <entry key="S60" value="0.9938635386948403" />
+      <entry key="M2" value="1.3726615873171542" />
+      <entry key="M5" value="2.2046304169978166" />
+      <entry key="M10" value="3.0008374028057756" />
+      <entry key="M15" value="3.5215003041984767" />
+      <entry key="M30" value="4.389805305269475" />
+      <entry key="H1" value="5.062721684413257" />
+      <entry key="H2" value="5.491389990881601" />
+      <entry key="H4" value="5.734668192738939" />
+      <entry key="D1" value="5.95414954719734" />
+      <entry key="W1" value="5.993408721978106" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9526379980439373" />
-      <entry key="MS500" value="0.9903428719330246" />
-      <entry key="S2" value="0.9975769290989408" />
-      <entry key="S5" value="0.9996425649159413" />
-      <entry key="S10" value="1.0341103461779957" />
-      <entry key="S30" value="1.5187061481799746" />
-      <entry key="S60" value="2.0720346308974547" />
-      <entry key="M2" value="2.818134649755651" />
-      <entry key="M5" value="6.249922388905726" />
-      <entry key="M10" value="14.697095884402358" />
-      <entry key="M15" value="23.49153622052592" />
-      <entry key="M30" value="42.644136118733044" />
-      <entry key="H1" value="60.331607706695166" />
-      <entry key="H2" value="72.59820313044443" />
-      <entry key="H4" value="79.85775751149959" />
-      <entry key="D1" value="86.57693040999764" />
-      <entry key="W1" value="87.79502162292238" />
+      <entry key="MS100" value="0.037681494615336264" />
+      <entry key="MS500" value="0.519069677024961" />
+      <entry key="S2" value="0.8842384635662942" />
+      <entry key="S5" value="1.5344389707214738" />
+      <entry key="S10" value="2.5127483188174646" />
+      <entry key="S30" value="4.25960909690002" />
+      <entry key="S60" value="6.1932682175059695" />
+      <entry key="M2" value="9.427644787882187" />
+      <entry key="M5" value="17.236150040382277" />
+      <entry key="M10" value="30.57931361481879" />
+      <entry key="M15" value="44.181986879428045" />
+      <entry key="M30" value="79.07800784025464" />
+      <entry key="H1" value="122.68811836132653" />
+      <entry key="H2" value="161.70148762795628" />
+      <entry key="H4" value="188.76696593347557" />
+      <entry key="D1" value="216.70806662616326" />
+      <entry key="W1" value="222.085456799382" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -96,23 +106,25 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.main.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;pyconsole&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.main.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "master",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "pyconsole"
   }
-}</component>
+}]]></component>
   <component name="PyConsoleOptionsProvider">
     <option name="myPythonConsoleState">
       <console-settings module-name="JARVIS" is-module-sdk="true">
@@ -120,6 +132,11 @@
         <option name="myModuleName" value="JARVIS" />
       </console-settings>
     </option>
+  </component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\fipak\PycharmProjects\JARVIS" />
+    </key>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -138,7 +155,8 @@
       <updated>1796313558615</updated>
       <workItem from="1796313559696" duration="114000" />
       <workItem from="1796313741261" duration="1745000" />
-      <workItem from="1796316135584" duration="3084000" />
+      <workItem from="1796316135584" duration="3344000" />
+      <workItem from="1796399784863" duration="4452000" />
     </task>
     <task id="LOCAL-00001" summary="init">
       <option name="closed" value="true" />
@@ -180,7 +198,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796319003438</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="works!">
+      <option name="closed" value="true" />
+      <created>1796319482865</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1796319482865</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -190,9 +216,10 @@
     <MESSAGE value="made basic question template" />
     <MESSAGE value="removed api key from project" />
     <MESSAGE value="init" />
-    <option name="LAST_COMMIT_MESSAGE" value="init" />
+    <MESSAGE value="works!" />
+    <option name="LAST_COMMIT_MESSAGE" value="works!" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/JARVIS$main.coverage" NAME="main Coverage Results" MODIFIED="1796319213736" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
+    <SUITE FILE_PATH="coverage/JARVIS$main.coverage" NAME="main Coverage Results" MODIFIED="1796404107704" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

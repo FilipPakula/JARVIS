@@ -1,0 +1,21 @@
+{
+  "type": "function",
+  "name": "add_to_memory",
+  "description": "Zapisuje ważną informację lub notatkę jako plik tekstowy w folderze pamięci (memory) na przyszłość.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Krótka, opisowa nazwa pliku bez rozszerzenia (np. preferencje_uzytkownika, projekt_kielce)"
+      },
+      "text": {
+        "type": "string",
+        "description": "Treść informacji do zapamiętania."
+      }
+    },
+    "required": ["name", "text"],
+    "additionalProperties": false
+  },
+  "strict": true
+}

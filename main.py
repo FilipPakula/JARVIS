@@ -1,17 +1,29 @@
-import os
-from dotenv import load_dotenv
+import json
+from pathlib import Path
 from openai import OpenAI
-#comment
-load_dotenv()
+from tools import TOOLS
 
 client = OpenAI()
+client.api_key = ""
 
-prompt = input("Wpisz pytanie: ").strip()
+def load_tools(folder_path: str) -> list:
+    tools_list = []
+    for file_path in Path(folder_path).glob("*.json"):
+        with open(file_path, "r", encoding="utf-8") as f:
+            tools_list.append(json.load(f))
+    return tools_list
 
-client.api_key = os.getenv("OPENAI_API_KEY")
+tools_list = load_tools("tools")
+
+msg = input()
 
 response = client.responses.create(
-    model="gpt-4.1-mini",
-    input=prompt,
-    )
-print(response.output_text)
+    model="gpt-4o",
+    input=msg,
+    tools=tools_list
+)
+
+for item in response.output:
+    if item.type == "function_call":
+        args = json.loads(item.arguments)
+        result = TOOLS[item.name](**args)
