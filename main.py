@@ -14,7 +14,7 @@ def load_tools(folder_path: str) -> list:
 
 
 def main():
-    client = OpenAI(api_key="")
+    client = OpenAI(api_key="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")
     tools_list = load_tools("tools")
     instructions = "Jesteś J.A.R.V.I.S., stworzony i używany przez pana Filipa"
     previous_response_id = None

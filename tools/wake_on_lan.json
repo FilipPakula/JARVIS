@@ -1,0 +1,12 @@
+{
+  "type": "function",
+  "name": "wake_on_lan",
+  "description": "Włącza zdalnie komputer",
+  "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "strict": true
+}

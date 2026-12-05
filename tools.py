@@ -1,5 +1,5 @@
 from pathlib import Path
-import socket
+import wakeonlan
 
 MEMORY_DIR = Path(__file__).resolve().parent / "memory"
 
@@ -50,9 +50,12 @@ def read_memory(name):
         return f"Nie znaleziono pliku pamięci: {name}"
     return path.read_text(encoding="utf-8")
 
+def wake_on_lan():
+    wakeonlan.wake("30:56:0F:05:C7:73")
 
 TOOLS = {
     "add_to_memory": add_to_memory,
     "list_memory_files": list_memory_files,
     "read_memory": read_memory,
+    "wake_on_lan": wake_on_lan
 }
