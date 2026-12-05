@@ -1,7 +1,11 @@
 import asyncio
+import io
 from pathlib import Path
 import wakeonlan
+from openai import OpenAI
 from tapo import ApiClient
+import sounddevice as sd
+import soundfile as sf
 
 MEMORY_DIR = Path(__file__).resolve().parent / "memory"
 tapo_ip = "192.168.68.57"
@@ -105,6 +109,19 @@ def async_disco(time):
 def async_brightness(value):
     asyncio.run(brightness(value))
 
+def speak(text: str):
+    client = OpenAI(api_key="")
+    response = client.audio.speech.create(
+        model="tts-1",
+        voice="onyx",
+        input=text
+    )
+
+    audio_stream = io.BytesIO(response.content)
+    data, fs = sf.read(audio_stream)
+
+    sd.play(data, fs)
+    sd.wait()
 
 TOOLS = {
     "add_to_memory": add_to_memory,

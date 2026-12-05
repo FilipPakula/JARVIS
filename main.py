@@ -1,9 +1,9 @@
 import json
+import os
 from pathlib import Path
 from openai import OpenAI
 import tools
 from tools import TOOLS
-
 
 def load_tools(folder_path: str) -> list:
     tools_list = []
@@ -16,7 +16,7 @@ def load_tools(folder_path: str) -> list:
 def main():
     client = OpenAI(api_key="")
     tools_list = load_tools("tools")
-    instructions = "Jesteś J.A.R.V.I.S., stworzony i używany przez pana Filipa"
+    instructions = "Jesteś Jarvis, stworzony i używany przez pana Filipa"
     previous_response_id = None
 
     while True:
@@ -27,7 +27,7 @@ def main():
             continue
 
         request = {
-            "model": "gpt-4o",
+            "model": "gpt-4o-mini",
             "input": msg,
             "instructions": instructions,
             "tools": tools_list,
@@ -61,7 +61,7 @@ def main():
                 tools=tools_list,
             )
 
-        print(response.output_text)
+        tools.speak(response.output_text)
         previous_response_id = response.id
 
 
