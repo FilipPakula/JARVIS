@@ -1,13 +1,13 @@
 {
   "type": "function",
   "name": "add_to_memory",
-  "description": "Zapisuje ważną informację lub notatkę jako plik tekstowy w folderze pamięci (memory) na przyszłość.",
+  "description": "Zapisuje ważną informację w pamięci. Przed wywołaniem użyj list_memory_files. Jeśli istnieje plik dotyczący tego samego tematu, podaj jego dokładną nazwę, aby dopisać informację do istniejącego pliku zamiast tworzyć nowy. Utwórz nowy plik tylko wtedy, gdy nie ma pasującego tematycznie pliku.",
   "parameters": {
     "type": "object",
     "properties": {
       "name": {
         "type": "string",
-        "description": "Krótka, opisowa nazwa pliku bez rozszerzenia (np. preferencje_uzytkownika, projekt_kielce)"
+        "description": "Dokładna nazwa istniejącego pliku zwrócona przez list_memory_files, jeśli dotyczy tego samego tematu; w przeciwnym razie krótka nowa nazwa bez rozszerzenia."
       },
       "text": {
         "type": "string",

@@ -1,0 +1,12 @@
+{
+  "type": "function",
+  "name": "list_memory_files",
+  "description": "Pokazuje nazwy plików zapisanych w pamięci. Wywołaj, aby znaleźć plik przydatny do odpowiedzi, a następnie użyj read_memory, aby odczytać jego treść.",
+  "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "strict": true
+}

@@ -1,0 +1,17 @@
+{
+  "type": "function",
+  "name": "read_memory",
+  "description": "Odczytuje treść wskazanego pliku pamięci. Najpierw użyj list_memory_files i wybierz plik istotny dla aktualnego pytania.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Dokładna nazwa pliku zwrócona przez list_memory_files."
+      }
+    },
+    "required": ["name"],
+    "additionalProperties": false
+  },
+  "strict": true
+}
