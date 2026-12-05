@@ -1,0 +1,17 @@
+{
+  "type": "function",
+  "name": "disco",
+  "description": "Włącza miganie świateł jak dyskoteka",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "time":{
+        "type": "integer",
+        "description": "czas trwania w sekundach, domyślnie 10"
+      }
+    },
+    "required": ["time"],
+    "additionalProperties": false
+  },
+  "strict": true
+}

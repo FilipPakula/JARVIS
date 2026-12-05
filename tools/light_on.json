@@ -1,0 +1,12 @@
+{
+  "type": "function",
+  "name": "light_on",
+  "description": "Włącza światło",
+  "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "strict": true
+}

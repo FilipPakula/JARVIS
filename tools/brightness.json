@@ -1,0 +1,17 @@
+{
+  "type": "function",
+  "name": "brightness",
+  "description": "ustawia jasność światła",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "value":{
+        "type": "integer",
+        "description": "jasność od 1 - ciemno do 100 - jasno"
+      }
+    },
+    "required": ["value"],
+    "additionalProperties": false
+  },
+  "strict": true
+}

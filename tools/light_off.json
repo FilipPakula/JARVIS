@@ -1,0 +1,12 @@
+{
+  "type": "function",
+  "name": "light_off",
+  "description": "Wyłącza światło",
+  "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "strict": true
+}

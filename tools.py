@@ -1,7 +1,12 @@
+import asyncio
 from pathlib import Path
 import wakeonlan
+from tapo import ApiClient
 
 MEMORY_DIR = Path(__file__).resolve().parent / "memory"
+tapo_ip = "192.168.68.57"
+EMAIL = "dampakdp@gmail.com"
+PASSWORD = ""
 
 
 def _memory_file(name):
@@ -53,9 +58,61 @@ def read_memory(name):
 def wake_on_lan():
     wakeonlan.wake("30:56:0F:05:C7:73")
 
+async def light_on():
+    client = ApiClient(EMAIL, PASSWORD)
+    bulb = await client.l530(tapo_ip)
+
+    await bulb.on()
+    await asyncio.sleep(1)
+    await bulb.set_brightness(50)
+
+async def light_off():
+    client = ApiClient(EMAIL, PASSWORD)
+    bulb = await client.l530(tapo_ip)
+
+    await bulb.off()
+
+async def disco(seconds):
+    client = ApiClient(EMAIL, PASSWORD)
+    bulb = await client.l530(tapo_ip)
+    await bulb.on()
+
+    kolory = [0, 120, 240, 60, 300]
+    loops = int(seconds / 5)
+
+    for _ in range(loops):
+        for hue in kolory:
+            await bulb.set_hue_saturation(hue, 100)
+            await asyncio.sleep(1)
+
+    await bulb.set_color_temperature(3000)
+
+async def brightness(value):
+    client = ApiClient(EMAIL, PASSWORD)
+    bulb = await client.l530(tapo_ip)
+
+    await bulb.set_brightness(value)
+
+def async_on():
+    asyncio.run(light_on())
+
+def async_off():
+    asyncio.run(light_off())
+
+def async_disco(time):
+    asyncio.run(disco(time))
+
+def async_brightness(value):
+    asyncio.run(brightness(value))
+
+
 TOOLS = {
     "add_to_memory": add_to_memory,
     "list_memory_files": list_memory_files,
     "read_memory": read_memory,
-    "wake_on_lan": wake_on_lan
+    "wake_on_lan": wake_on_lan,
+    "light_on": async_on,
+    "light_off": async_off,
+    "disco": async_disco,
+    "brightness": async_brightness,
 }
