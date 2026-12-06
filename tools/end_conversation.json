@@ -1,0 +1,12 @@
+{
+  "type": "function",
+  "name": "end_conversation",
+  "description": "Kończy bieżącą rozmowę i wraca do nasłuchu wake word. Użyj, gdy użytkownik wyraźnie żegna się lub prosi o zakończenie rozmowy.",
+  "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "strict": true
+}

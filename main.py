@@ -1,68 +1,40 @@
-import json
-import os
-from pathlib import Path
+import time
 from openai import OpenAI
 import tools
-from tools import TOOLS
-
-def load_tools(folder_path: str) -> list:
-    tools_list = []
-    tool_folder = Path(__file__).resolve().parent / folder_path
-    for file_path in tool_folder.glob("*.json"):
-        with open(file_path, "r", encoding="utf-8") as f:
-            tools_list.append(json.load(f))
-    return tools_list
 
 def main():
     client = OpenAI(api_key="")
-    tools_list = load_tools("tools")
-    instructions = "Jesteś Jarvis, stworzony i używany przez pana Filipa"
-    previous_response_id = None
+    tools_list = tools.load_tools("tools")
+    instructions = (
+        "Jesteś Jarvis, stworzony i używany przez pana Filipa. "
+        "Prowadź naturalną rozmowę po polsku. Gdy rozmówca wyraźnie kończy rozmowę "
+        "lub prosi, żebyś wrócił do nasłuchu, wywołaj narzędzie end_conversation. "
+        "Nie kończ rozmowy po zwykłej odpowiedzi."
+    )
+    wake_word_model = tools.load_wake_word_model()
 
     while True:
-        msg = input("Wpisz pytanie (lub 'koniec', aby zakończyć): ").strip()
-        if msg.lower() in {"koniec", "exit", "quit"}:
+        try:
+            print(f"Nasłuchuję frazy aktywującej: {tools.WAKE_WORD}.")
+            tools.wait_for_wake_word(wake_word_model)
+            print("Wykryto wake word. Mów, słucham.")
+            try:
+                tools.speak("Wiatj, jak mogę pomóc?")
+            except Exception as error:
+                print(f"Nie udało się odtworzyć sygnału: {error}")
+
+            msg = tools.transcribe_speech(client)
+            if not msg:
+                print("Nie rozpoznano mowy. Wracam do nasłuchu.")
+                continue
+            print(f"Rozpoznano: {msg}")
+            tools.run_conversation(client, tools_list, instructions, msg)
+        except KeyboardInterrupt:
+            print("\nZamykanie Jarvisa.")
             break
-        if not msg:
-            continue
-
-        request = {
-            "model": "gpt-4o-mini",
-            "input": msg,
-            "instructions": instructions,
-            "tools": tools_list,
-        }
-        if previous_response_id:
-            request["previous_response_id"] = previous_response_id
-        response = client.responses.create(**request)
-
-        while True:
-            calls = [item for item in response.output if item.type == "function_call"]
-            if not calls:
-                break
-
-            outputs = []
-            for item in calls:
-                try:
-                    result = TOOLS[item.name](**json.loads(item.arguments))
-                except Exception as error:
-                    result = f"Narzędzie {item.name} nie powiodło się: {error}"
-                outputs.append({
-                    "type": "function_call_output",
-                    "call_id": item.call_id,
-                    "output": str(result),
-                })
-
-            response = client.responses.create(
-                model="gpt-4o",
-                previous_response_id=response.id,
-                input=outputs,
-                instructions=instructions,
-                tools=tools_list,
-            )
-
-        tools.speak(response.output_text)
-        previous_response_id = response.id
+        except Exception as error:
+            print(f"Błąd nasłuchu lub rozmowy: {error}")
+            time.sleep(1)
 
 
 if __name__ == "__main__":
