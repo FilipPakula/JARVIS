@@ -1,7 +1,7 @@
 {
   "type": "function",
   "name": "end_conversation",
-  "description": "Kończy bieżącą rozmowę i wraca do nasłuchu wake word. Użyj, gdy użytkownik wyraźnie żegna się lub prosi o zakończenie rozmowy.",
+  "description": "Kończy bieżącą rozmowę. Użyj, gdy użytkownik wyraźnie żegna się lub prosi o zakończenie rozmowy; następne pytanie rozpocznie nową rozmowę.",
   "parameters": {
     "type": "object",
     "properties": {},

@@ -1,17 +1,27 @@
 import asyncio
 import io
+import json
+import os
 from pathlib import Path
+
+import sounddevice as sd
+import soundfile as sf
 import wakeonlan
 from openai import OpenAI
 from tapo import ApiClient
-import sounddevice as sd
-import soundfile as sf
 
 MEMORY_DIR = Path(__file__).resolve().parent / "memory"
 tapo_ip = "192.168.68.57"
-EMAIL = "dampakdp@gmail.com"
+EMAIL = "dampakdp"
 PASSWORD = ""
 
+def load_tools(folder_path: str) -> list:
+    tools_list = []
+    tool_folder = Path(__file__).resolve().parent / folder_path
+    for file_path in tool_folder.glob("*.json"):
+        with open(file_path, "r", encoding="utf-8") as f:
+            tools_list.append(json.load(f))
+    return tools_list
 
 def _memory_file(name):
     if not isinstance(name, str) or not name.strip() or Path(name).name != name or name in {".", ".."}:
@@ -109,19 +119,23 @@ def async_disco(time):
 def async_brightness(value):
     asyncio.run(brightness(value))
 
-def speak(text: str):
-    client = OpenAI(api_key="")
+
+def speak(text: str, key):
+    client = OpenAI()
+    client.api_key = key
     response = client.audio.speech.create(
         model="tts-1",
         voice="onyx",
-        input=text
+        input=text,
     )
-
     audio_stream = io.BytesIO(response.content)
-    data, fs = sf.read(audio_stream)
-
-    sd.play(data, fs)
+    data, sample_rate = sf.read(audio_stream)
+    sd.play(data, sample_rate)
     sd.wait()
+
+
+def end_conversation():
+    return "Kończę bieżącą rozmowę. Następne pytanie rozpocznie nową."
 
 TOOLS = {
     "add_to_memory": add_to_memory,
@@ -132,4 +146,5 @@ TOOLS = {
     "light_off": async_off,
     "disco": async_disco,
     "brightness": async_brightness,
+    "end_conversation": end_conversation,
 }
